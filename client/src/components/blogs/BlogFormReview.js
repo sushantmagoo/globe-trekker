@@ -50,7 +50,7 @@ class BlogFormReview extends Component {
 
   onFileChange(event) {
     this.setState({ file: event.target.files[0] });
-    //console.log(event.target.files);
+    console.log(event.target.files);
   }
 
   render() {
@@ -77,4 +77,7 @@ function mapStateToProps(state) {
   return { formValues: state.form.blogForm.values };
 }
 
-export default connect(mapStateToProps, actions)(withRouter(BlogFormReview));
+export default connect(
+  mapStateToProps,
+  actions
+)(withRouter(BlogFormReview));

@@ -11,8 +11,12 @@ class BlogShow extends Component {
     if (this.props.blog.imageUrl) {
       return (
         <img
+          className="responsive-img"
           alt={this.props.blog.title}
-          src={"aws-s3-url" + this.props.blog.imageUrl}
+          src={
+            "https://s3.amazonaws.com/globe-trekker-dev-ci/" +
+            this.props.blog.imageUrl
+          }
         />
       );
     }
@@ -26,7 +30,7 @@ class BlogShow extends Component {
     const { title, content } = this.props.blog;
 
     return (
-      <div>
+      <div className="container">
         <h3>{title}</h3>
         <p>{content}</p>
         {this.renderImage()}
@@ -39,4 +43,7 @@ function mapStateToProps({ blogs }, ownProps) {
   return { blog: blogs[ownProps.match.params._id] };
 }
 
-export default connect(mapStateToProps, { fetchBlog })(BlogShow);
+export default connect(
+  mapStateToProps,
+  { fetchBlog }
+)(BlogShow);

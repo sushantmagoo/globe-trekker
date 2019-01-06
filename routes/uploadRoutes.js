@@ -8,13 +8,13 @@ const s3 = new AWS.S3({
 });
 
 module.exports = app => {
-  app.get("/api/upload", (req, res) => {
+  app.get("/api/upload", requireLogin, (req, res) => {
     const key = `${req.user.id}/${uuid()}.jpeg`;
 
     s3.getSignedUrl(
       "putObject",
       {
-        Bucket: "my-blog-bucket-123",
+        Bucket: "globe-trekker-dev-ci",
         ContentType: "image/jpeg",
         Key: key
       },

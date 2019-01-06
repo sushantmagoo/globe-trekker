@@ -17,7 +17,7 @@ class App extends Component {
   render() {
     return (
       // TODO: REMOVE THIS CLASS `container` TO MAKE FULL NAV BAR NEXT TIME
-      <div className="container">
+      <div>
         <BrowserRouter>
           <div>
             <Header />
