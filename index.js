@@ -3,6 +3,10 @@ const mongoose = require("mongoose");
 const cookieSession = require("cookie-session");
 const passport = require("passport");
 const bodyParser = require("body-parser");
+const path = require("path");
+
+const env_path = path.join(__dirname, "config", ".globetrekker.env");
+require("dotenv").config({ path: env_path });
 const keys = require("./config/keys");
 
 require("./models/User");
@@ -16,10 +20,7 @@ const app = express();
 
 app.use(bodyParser.json());
 app.use(
-  cookieSession({
-    maxAge: 30 * 24 * 60 * 60 * 1000,
-    keys: [keys.cookieKey]
-  })
+  cookieSession({ maxAge: 30 * 24 * 60 * 60 * 1000, keys: [keys.cookieKey] })
 );
 app.use(passport.initialize());
 app.use(passport.session());
@@ -38,6 +39,4 @@ if (["production", "ci"].includes(process.env.NODE_ENV)) {
 }
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Listening on port`, PORT);
-});
+app.listen(PORT, () => console.log(`Listening on port`, PORT));
